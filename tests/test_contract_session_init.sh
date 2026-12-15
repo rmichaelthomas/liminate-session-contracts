@@ -15,6 +15,13 @@ printf '%s\n' "$out" | grep -q '"additionalContext"' && a=1 || a=0
 check "$a" 1 "emits additionalContext when session_id present"
 printf '%s\n' "$out" | grep -q 'abc123-def' && b=1 || b=0
 check "$b" 1 "additionalContext mentions the session_id"
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+printf '%s\n' "$out" | grep -qF "$REPO/helper/contract_lifecycle.py" && b2=1 || b2=0
+check "$b2" 1 "additionalContext names the helper by its absolute path"
+printf '%s\n' "$out" | grep -qF "$REPO/references/" && b3=1 || b3=0
+check "$b3" 1 "additionalContext names the references directory"
+[ -f "$REPO/helper/contract_lifecycle.py" ] && b4=1 || b4=0
+check "$b4" 1 "the named helper exists"
 [ -d "$TMP/.liminate/contracts" ] && c=1 || c=0
 check "$c" 1 "creates the contracts directory (via the helper)"
 [ -f "$TMP/.liminate/contracts/abc123-def.limn" ] && d=1 || d=0

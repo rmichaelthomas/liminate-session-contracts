@@ -9,3 +9,6 @@ _accumulated_tmp.limn
 
 # Local secrets (ANTHROPIC_API_KEY for benchmarks/)
 .env
+
+# Packaged skill (scripts/package-skill.sh)
+dist/

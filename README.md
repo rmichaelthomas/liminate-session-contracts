@@ -58,6 +58,14 @@ git clone https://github.com/rmichaelthomas/liminate-session-contracts.git ~/.ge
 git clone https://github.com/rmichaelthomas/liminate-session-contracts.git .agents/skills/liminate-session-contracts
 ```
 
+**claude.ai** (synced to Claude Code as an account upload): build the zip and upload it, not `SKILL.md` alone.
+
+```bash
+scripts/package-skill.sh   # → dist/liminate-session-contracts.zip
+```
+
+A lone `SKILL.md` uploads fine but arrives with no `helper/`, `references/`, `docs/`, `examples/` or `hooks/` beside it, so its pointers lead nowhere. The zip carries them. Re-upload after changing the skill: the synced copy does not follow `main`.
+
 The Liminate interpreter is optional. Install it if you want the agent to check the contract as it writes:
 
 ```bash
